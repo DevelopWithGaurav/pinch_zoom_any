@@ -50,7 +50,12 @@ class _SectionTitle extends StatelessWidget {
   const _SectionTitle(this.text);
 
   @override
-  Widget build(BuildContext context) => Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold));
+  Widget build(BuildContext context) => Text(
+    text,
+    style: Theme.of(
+      context,
+    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+  );
 }
 
 // ── Example 1: Image ─────────────────────────────────────────────────────────
@@ -70,13 +75,20 @@ class _ImageExample extends StatelessWidget {
           height: 220,
           width: double.infinity,
           fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) => const SizedBox(
+            height: 220,
+            child: Center(child: Icon(Icons.broken_image, size: 48)),
+          ),
           loadingBuilder: (context, child, progress) {
             if (progress == null) return child;
             return SizedBox(
               height: 220,
               child: Center(
                 child: CircularProgressIndicator(
-                  value: progress.expectedTotalBytes != null ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes! : null,
+                  value: progress.expectedTotalBytes != null
+                      ? progress.cumulativeBytesLoaded /
+                            progress.expectedTotalBytes!
+                      : null,
                 ),
               ),
             );
@@ -104,7 +116,10 @@ class _TextCardExample extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Zoom any widget', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              Text(
+                'Zoom any widget',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
               SizedBox(height: 8),
               Text(
                 'This card uses resetOnRelease: true. '
@@ -148,7 +163,11 @@ class _ScaleIndicatorExampleState extends State<_ScaleIndicatorExample> {
           child: Container(
             height: 200,
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [Colors.purple.shade300, Colors.blue.shade400], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: LinearGradient(
+                colors: [Colors.purple.shade300, Colors.blue.shade400],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Center(
@@ -157,7 +176,10 @@ class _ScaleIndicatorExampleState extends State<_ScaleIndicatorExample> {
                 children: [
                   Icon(Icons.zoom_in, color: Colors.white, size: 48),
                   SizedBox(height: 8),
-                  Text('Pinch or double-tap me!', style: TextStyle(color: Colors.white, fontSize: 16)),
+                  Text(
+                    'Pinch or double-tap me!',
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
                 ],
               ),
             ),

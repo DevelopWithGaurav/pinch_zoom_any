@@ -4,32 +4,14 @@ import 'package:pinch_zoom_any/pinch_zoom_any.dart';
 
 import 'package:pinch_zoom_any_example/main.dart';
 
-/// Pumps the app and silences the [NetworkImageLoadException] that Flutter's
-/// test environment throws for every Image.network call (all HTTP returns 400).
-/// We simply ignore that exception — it does not affect widget-tree assertions.
+/// Pumps the app. Image requests fail in tests, so the image example shows its
+/// error placeholder.
 Future<void> pumpApp(WidgetTester tester) async {
   await tester.pumpWidget(const ExampleApp());
-  // Let the first frame settle; ignore any image-loading errors.
   await tester.pump();
 }
 
 void main() {
-  // Silence NetworkImage errors globally — they are expected in the test env.
-  setUp(() {
-    FlutterError.onError = (FlutterErrorDetails details) {
-      // Suppress NetworkImageLoadException noise; re-throw everything else.
-      if (details.exception.toString().contains('NetworkImageLoadException') || details.exception.toString().contains('statusCode: 400')) {
-        return;
-      }
-      FlutterError.presentError(details);
-    };
-  });
-
-  tearDown(() {
-    // Restore default error handler after each test.
-    FlutterError.onError = FlutterError.presentError;
-  });
-
   group('ExampleApp', () {
     testWidgets('renders without crashing', (tester) async {
       await pumpApp(tester);
@@ -56,9 +38,18 @@ void main() {
     testWidgets('shows all three section titles', (tester) async {
       await pumpApp(tester);
       // Use skipOffstage: false so widgets below the fold are still found.
-      expect(find.text('Image — stay zoomed (default)', skipOffstage: false), findsOneWidget);
-      expect(find.text('Text Card — reset on release', skipOffstage: false), findsOneWidget);
-      expect(find.text('Custom Widget — with scale indicator', skipOffstage: false), findsOneWidget);
+      expect(
+        find.text('Image — stay zoomed (default)', skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Text Card — reset on release', skipOffstage: false),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Custom Widget — with scale indicator', skipOffstage: false),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders three PinchZoomAny widgets', (tester) async {
@@ -76,13 +67,18 @@ void main() {
 
     testWidgets('resetOnRelease chip label is visible', (tester) async {
       await pumpApp(tester);
-      expect(find.text('resetOnRelease: true', skipOffstage: false), findsOneWidget);
+      expect(
+        find.text('resetOnRelease: true', skipOffstage: false),
+        findsOneWidget,
+      );
     });
 
     testWidgets('double-tap on text card does not throw', (tester) async {
       await pumpApp(tester);
       // Scroll the card into view before tapping.
-      await tester.ensureVisible(find.text('Zoom any widget', skipOffstage: false));
+      await tester.ensureVisible(
+        find.text('Zoom any widget', skipOffstage: false),
+      );
       await tester.pump();
 
       final textCard = find.text('Zoom any widget');
@@ -96,7 +92,10 @@ void main() {
   group('Scale Indicator example', () {
     testWidgets('shows zoom prompt text', (tester) async {
       await pumpApp(tester);
-      expect(find.text('Pinch or double-tap me!', skipOffstage: false), findsOneWidget);
+      expect(
+        find.text('Pinch or double-tap me!', skipOffstage: false),
+        findsOneWidget,
+      );
     });
 
     testWidgets('shows initial scale chip at 1.00x', (tester) async {
@@ -105,10 +104,14 @@ void main() {
       expect(find.text('Scale: 1.00x', skipOffstage: false), findsOneWidget);
     });
 
-    testWidgets('double-tap on scale widget triggers animation without error', (tester) async {
+    testWidgets('double-tap on scale widget triggers animation without error', (
+      tester,
+    ) async {
       await pumpApp(tester);
       // Scroll the target widget into the visible viewport before tapping.
-      await tester.ensureVisible(find.text('Pinch or double-tap me!', skipOffstage: false));
+      await tester.ensureVisible(
+        find.text('Pinch or double-tap me!', skipOffstage: false),
+      );
       await tester.pump();
 
       final zoomTarget = find.text('Pinch or double-tap me!');
